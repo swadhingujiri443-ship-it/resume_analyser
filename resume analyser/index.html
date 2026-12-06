@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Resume Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LOGIN / REGISTER -->
+<div id="auth" class="auth">
+  <div class="art"><div class="logo">&#9670; ResumeLens</div><h2>Make every line of your resume count.</h2><p>Score it, fix it, practise for the interview, and book it in your calendar.</p></div>
+  <div class="form">
+    <h1 id="aTitle">Create an Account</h1><p id="aSwap" class="sub"></p>
+    <div class="two regonly"><label>First name<input id="fn" placeholder="John"></label><label>Last name<input id="ln" placeholder="Last name"></label></div>
+    <label class="regonly">I am a<select id="urole"><option value="student">Student</option><option value="coordinator">Coordinator</option></select></label>
+    <label>Email address<input id="em" type="email" placeholder="Email address"></label>
+    <label>Password<span class="pwrap"><input id="pw" type="password" placeholder="Password"><button id="eye" type="button" class="eye">show</button></span></label>
+    <button id="go" class="black">Create Account</button>
+    <label class="regonly chk"><input id="terms" type="checkbox"> I agree to the terms and conditions</label>
+    <p id="amsg" class="note"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="shell" hidden>
+  <aside><div class="logo">&#9670; ResumeLens</div><nav id="nav"></nav>
+    <div class="chip"><span id="av" class="av"></span><div><b id="who"></b><small id="roleTag"></small></div></div><button id="out" class="ghost">Log out</button></aside>
+  <div class="content">
+    <header><h2 id="title"></h2></header>
+
+    <section id="v-dash" class="view" hidden>
+      <div class="grid">
+        <div class="hero"><small>SCORE YOUR FUTURE</small><h3>Welcome, <span id="gname"></span>. Your next great role is waiting.</h3><button data-go="analyze" class="blue">Analyze a resume</button><button data-go="prep" class="glass">Practise interview</button></div>
+        <div class="card"><h4>Score progress</h4><svg id="dtrend" viewBox="0 0 600 170"></svg></div>
+      </div>
+      <div id="stats" class="stats"></div>
+      <div class="card"><h4>Recent analyses</h4><table class="t"><tr><th>Date</th><th>Role</th><th>Score</th></tr><tbody id="drecent"></tbody></table></div>
+    </section>
+
+    <section id="v-analyze" class="view" hidden>
+      <div class="card">
+        <div id="zA" class="dz"><b>Drag and drop your resume here</b><span>PDF or TXT, or click to browse</span><i class="spin"></i></div><input type="file" id="fA" accept=".pdf,.txt" hidden>
+        <label>Or paste resume text<textarea id="resume" rows="6"></textarea></label>
+        <div class="two"><label>Target role<select id="role"></select></label><label>Job description (optional)<textarea id="jd" rows="2"></textarea></label></div>
+        <button id="run" class="blue">Analyze resume</button><p id="msg" class="note"></p>
+      </div>
+      <div id="report" hidden>
+        <div class="card"><div class="repHead"><h3>Resume Analysis Report</h3><span id="repMeta" class="muted"></span><button id="pdf" class="ghost dark noprint">Download PDF report</button></div>
+          <div class="summary"><div id="ringBox"></div><div class="vcol"><span id="verdict" class="verdict"></span><p id="vtext"></p><div id="parts"></div></div><svg id="radar" viewBox="0 0 220 220" class="radar"></svg></div></div>
+        <div class="two"><div class="card"><h4>Keywords</h4><p class="muted">Matched</p><div id="matched" class="tags"></div><p class="muted">Missing</p><div id="missing" class="tags miss"></div></div>
+          <div class="card"><h4>Best-fit role</h4><div id="fit"></div></div></div>
+        <div class="two"><div class="card"><h4>Bullets to improve</h4><ul id="weak"></ul></div><div class="card"><h4>Placement checklist</h4><ul id="check" class="check"></ul></div></div>
+      </div>
+    </section>
+
+    <section id="v-compare" class="view" hidden>
+      <div class="card"><p class="muted">Paste or drop two versions of the same resume to see what improved.</p>
+        <div class="two"><div><div id="zC1" class="dz small"><b>Version A (before)</b><span>Drop or click</span><i class="spin"></i></div><input type="file" id="fC1" accept=".pdf,.txt" hidden><textarea id="t1" rows="6"></textarea></div>
+        <div><div id="zC2" class="dz small"><b>Version B (after)</b><span>Drop or click</span><i class="spin"></i></div><input type="file" id="fC2" accept=".pdf,.txt" hidden><textarea id="t2" rows="6"></textarea></div></div>
+        <div class="two"><label>Target role<select id="crole"></select></label><label>Job description (optional)<textarea id="cjd" rows="2"></textarea></label></div>
+        <button id="cmp" class="blue">Compare</button><p id="cmsg" class="note"></p></div>
+      <div id="cres"></div>
+    </section>
+
+    <section id="v-prep" class="view" hidden>
+      <div class="two">
+        <div class="card"><h4>Practice questions</h4><p class="muted">Questions come from your latest analysis. Average self-rating: <b id="pavg">-</b></p><ul id="pq" class="plist"></ul>
+          <div id="pbox" class="pbox" hidden><b id="pcur"></b><div class="timer"><span id="ptime">2:00</span><div class="pb"><i id="pbar"></i></div></div>
+            <button id="pstart" class="blue">Start answering</button><button id="pstop" class="ghost dark">Done</button>
+            <div id="prate" hidden><p class="muted">How did you do?</p><div class="rate"><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4">4</button><button data-r="5">5</button></div></div></div></div>
+        <div class="card"><h4>Schedule an interview</h4>
+          <label>Title<input id="stitle" placeholder="Mock interview with Priya"></label>
+          <div class="two"><label>Date and time<input id="sdate" type="datetime-local"></label><label>Length<select id="sdur"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></div>
+          <label>Notes<textarea id="snote" rows="2"></textarea></label>
+          <button id="sgcal" class="blue">Add to Google Calendar</button><button id="sics" class="ghost dark">Download .ics</button><p id="smsg" class="note"></p>
+          <h4>Upcoming</h4><ul id="slist"></ul></div>
+      </div>
+    </section>
+
+    <section id="v-coord" class="view" hidden>
+      <div class="card"><div id="zB" class="dz"><b>Drop many resumes here</b><span>PDF or TXT files, or click to select several</span><i class="spin"></i></div><input type="file" id="fB" accept=".pdf,.txt" multiple hidden>
+        <p><b id="bready">No files yet</b></p>
+        <div class="two"><label>Target role<select id="brole"></select></label><label>Job description (optional)<textarea id="bjd" rows="2"></textarea></label></div>
+        <button id="brun" class="blue">Review all resumes</button><p id="bmsg" class="note"></p><div id="bprog" class="pb" hidden><i id="bfill"></i></div></div>
+      <div id="bres"></div>
+    </section>
+
+    <section id="v-settings" class="view" hidden>
+      <div class="two"><div class="card"><h4>General information</h4>
+        <div class="two"><label>First name<input id="sfn"></label><label>Last name<input id="sln"></label></div>
+        <label>Email<input id="sem" disabled></label><label>Phone<input id="sph" placeholder="+91 00000 00000"></label>
+        <button id="ssave" class="black">Save changes</button><p id="setmsg" class="note"></p></div>
+        <div class="card"><h4>Change password</h4><label>Old password<input id="opw" type="password"></label><label>New password<input id="npw" type="password"></label><label>Repeat new password<input id="rpw" type="password"></label>
+        <button id="pwsave" class="black">Update password</button><p id="pmsg" class="note"></p></div></div>
+    </section>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
